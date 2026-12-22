@@ -47,4 +47,20 @@ class SubscriptionService
         $limit = $this->current($user)->plan->product_limit;
         return $limit === null || $catalogueProductCount < $limit;
     }
+
+    public function isUsable(Subscription $subscription): bool
+    {
+        if ($subscription->status === 'active') return !$subscription->ends_at || $subscription->ends_at->isFuture();
+        return $subscription->status === 'grace' && $subscription->grace_ends_at?->isFuture();
+    }
+
+    public function expireDueSubscriptions(): int
+    {
+        return Subscription::query()->where('status', 'active')->whereNotNull('ends_at')->where('ends_at', '<=', now())->update(['status' => 'grace', 'grace_ends_at' => now()->addDays(7)]);
+    }
+
+    public function closeExpiredGracePeriods(): int
+    {
+        return Subscription::query()->where('status', 'grace')->whereNotNull('grace_ends_at')->where('grace_ends_at', '<=', now())->update(['status' => 'expired']);
+    }
 }
