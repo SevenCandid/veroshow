@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    body.min-h-screen.bg-gray-50 article { transition: transform .2s ease, box-shadow .2s ease; }
+    body.min-h-screen.bg-gray-50 article:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(15, 23, 42, .10); }
+}

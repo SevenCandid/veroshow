@@ -1,0 +1,1 @@
+<footer class="border-t bg-white py-6 text-center text-sm text-gray-500">Powered by <a href="https://veroseven.netlify.app" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-600 hover:underline">VeroSeven</a></footer>
