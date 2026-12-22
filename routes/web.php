@@ -6,6 +6,7 @@ use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PublicCatalogueController;
 use App\Http\Controllers\SubscriptionController;
+use App\Services\SubscriptionService;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,8 +18,8 @@ Route::get('/c/{catalogue:slug}/p/{product:slug}', [PublicCatalogueController::c
 Route::get('/c/{catalogue:slug}/p/{product:slug}/enquire', [PublicCatalogueController::class, 'enquire'])->name('public.products.enquire');
 Route::get('/store/{businessProfile}', [PublicCatalogueController::class, 'storefront'])->name('public.storefronts.show');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+Route::get('/dashboard', function (SubscriptionService $subscriptions) {
+    return view('dashboard', ['subscription' => $subscriptions->current(auth()->user())]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
