@@ -10,6 +10,7 @@
             <a href="{{ route('catalogues.index') }}" class="block rounded-md px-3 py-2 text-sm {{ request()->routeIs('catalogues.*') ? 'bg-indigo-50 font-semibold text-indigo-700' : 'text-gray-600 hover:bg-gray-100' }}">Menus & Catalogues</a>
             <a href="{{ route('products.index') }}" class="block rounded-md px-3 py-2 text-sm {{ request()->routeIs('products.*') ? 'bg-indigo-50 font-semibold text-indigo-700' : 'text-gray-600 hover:bg-gray-100' }}">Products</a>
             <a href="{{ route('business-profile.edit') }}" class="block rounded-md px-3 py-2 text-sm {{ request()->routeIs('business-profile.*') ? 'bg-indigo-50 font-semibold text-indigo-700' : 'text-gray-600 hover:bg-gray-100' }}">Business profile</a>
+            <a href="{{ route('subscription.show') }}" class="block rounded-md px-3 py-2 text-sm {{ request()->routeIs('subscription.*') ? 'bg-indigo-50 font-semibold text-indigo-700' : 'text-gray-600 hover:bg-gray-100' }}">Subscription</a>
         </nav>
         <div class="mt-8 border-t border-gray-100 pt-4">
             <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.*')" class="w-full">Account settings</x-nav-link>
