@@ -8,6 +8,7 @@ use App\Models\Catalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use App\Services\SubscriptionService;
 
 class CatalogueController extends Controller
 {
@@ -17,7 +18,7 @@ class CatalogueController extends Controller
     {
         $data = $request->validated(); $data['type'] = $data['type'] ?? 'catalogue';
         abort_unless(auth()->user()->businessProfiles()->whereKey($data['business_profile_id'])->exists(), 403);
-        if (auth()->user()->catalogues()->count() >= 1) return back()->withErrors(['name' => 'Your current plan allows one catalogue.']);
+        if (!(new SubscriptionService)->canCreateCatalogue(auth()->user())) return back()->withErrors(['name' => 'Your current plan has reached its catalogue limit.']);
         $data['user_id'] = auth()->id(); $data['slug'] = $this->uniqueSlug($data['name']);
         $catalogue = Catalogue::create($data);
         return redirect()->route('catalogues.edit', $catalogue);

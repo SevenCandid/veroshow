@@ -11,6 +11,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use App\Services\SubscriptionService;
 
 class ProductController extends Controller
 {
@@ -20,7 +21,7 @@ class ProductController extends Controller
     {
         $data=$request->validated(); $catalogue=auth()->user()->catalogues()->findOrFail($data['catalogue_id']);
         if ($data['category_id'] ?? null) abort_unless($catalogue->categories()->whereKey($data['category_id'])->exists(),403);
-        if ($catalogue->products()->count() >= 10) return back()->withErrors(['name'=>'Your current plan allows ten products per catalogue.']);
+        if (!(new SubscriptionService)->canCreateProduct(auth()->user(), $catalogue->products()->count())) return back()->withErrors(['name'=>'Your current plan has reached its product limit for this catalogue.']);
         $data['price_minor']=(int) round(((float) $data['price'])*100); unset($data['price'],$data['images']); $data['slug']=$this->uniqueSlug($catalogue,$data['name']);
         $product=$catalogue->products()->create($data); $this->storeImages($product,$request->file('images',[]));
         return redirect()->route('catalogues.edit', $catalogue)->with('status', 'product-created');
