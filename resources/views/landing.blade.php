@@ -6,15 +6,24 @@
     <meta name="description" content="VeroShow helps businesses create beautiful, shareable digital menus and catalogues.">
     <title>VeroShow · Show what you sell</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
+    <style>
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .landing-rise { animation: rise .75s ease-out both; }
+        .landing-rise-delay { animation: rise .75s .15s ease-out both; }
+        .landing-float { animation: float 6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .landing-rise, .landing-rise-delay, .landing-float { animation: none; } }
+    </style>
 </head>
 <body class="min-h-screen overflow-x-hidden bg-slate-950 text-white antialiased">
     <div class="relative isolate overflow-hidden">
         <div class="absolute -left-32 -top-32 -z-10 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl"></div>
         <div class="absolute right-0 top-24 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
 
-        <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+        <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
             <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="VeroShow home">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-950 shadow-lg shadow-indigo-500/20">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-950 shadow-lg shadow-indigo-500/20">
                     <x-application-logo class="h-7 w-7 fill-current" />
                 </span>
                 <span class="text-lg font-bold tracking-tight">VeroShow</span>
@@ -23,11 +32,12 @@
                 <a href="{{ route('login') }}" class="rounded-full px-4 py-2 text-slate-300 transition hover:bg-white/10 hover:text-white">Log in</a>
                 <a href="{{ route('register') }}" class="rounded-full bg-white px-4 py-2 text-slate-950 transition hover:bg-indigo-100">Get started</a>
             </nav>
+            </div>
         </header>
 
         <main class="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-20 lg:pb-28">
             <section class="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
-                <div class="max-w-2xl">
+                <div class="landing-rise max-w-2xl">
                     <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-indigo-200">
                         <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Your digital showcase
                     </p>
@@ -39,7 +49,7 @@
                     </div>
                 </div>
 
-                <div class="relative mx-auto w-full max-w-lg">
+                <div class="landing-rise-delay landing-float relative mx-auto w-full max-w-lg">
                     <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-500/30 via-fuchsia-500/20 to-amber-300/20 blur-2xl"></div>
                     <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[.08] p-4 shadow-2xl backdrop-blur-xl sm:p-6">
                         <div class="mb-4 flex items-center justify-between text-xs text-slate-300"><span>vero.show / your-brand</span><span class="rounded-full bg-emerald-400/15 px-3 py-1 text-emerald-300">Live</span></div>
@@ -57,12 +67,17 @@
             </section>
 
             <section class="mt-24 grid gap-4 sm:grid-cols-3">
-                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">✦</p><h3 class="mt-5 font-bold">Look professional</h3><p class="mt-2 text-sm leading-6 text-slate-400">Give customers a clean, premium place to discover what you offer.</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">↗</p><h3 class="mt-5 font-bold">Share with ease</h3><p class="mt-2 text-sm leading-6 text-slate-400">Send one link, a QR code, or guide customers straight to WhatsApp.</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">◌</p><h3 class="mt-5 font-bold">Built for Ghana</h3><p class="mt-2 text-sm leading-6 text-slate-400">Present your products clearly with Ghana cedi pricing and local contact options.</p></div>
+                <div class="group rounded-2xl border border-white/10 bg-white/[.05] p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo-300/30 hover:bg-white/[.08]"><p class="text-2xl text-indigo-300">✦</p><h3 class="mt-5 font-bold">Look professional</h3><p class="mt-2 text-sm leading-6 text-slate-400">Give customers a clean, premium place to discover what you offer.</p></div>
+                <div class="group rounded-2xl border border-white/10 bg-white/[.05] p-6 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-300/30 hover:bg-white/[.08]"><p class="text-2xl text-fuchsia-300">↗</p><h3 class="mt-5 font-bold">Share with ease</h3><p class="mt-2 text-sm leading-6 text-slate-400">Send one link, a QR code, or guide customers straight to WhatsApp.</p></div>
+                <div class="group rounded-2xl border border-white/10 bg-white/[.05] p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-200/30 hover:bg-white/[.08]"><p class="text-2xl text-amber-200">◌</p><h3 class="mt-5 font-bold">Built for Ghana</h3><p class="mt-2 text-sm leading-6 text-slate-400">Present your products clearly with Ghana cedi pricing and local contact options.</p></div>
             </section>
         </main>
-        <footer class="border-t border-white/10 px-5 py-7 text-center text-sm text-slate-400"><x-powered-by /></footer>
+        <footer class="border-t border-white/10 bg-white/[.03] px-5 py-10 sm:px-8">
+            <div class="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                <div><p class="font-semibold text-white">VeroShow</p><p class="mt-1 text-sm text-slate-400">A simpler way to showcase what you sell.</p></div>
+                <div class="flex items-center gap-5 text-sm text-slate-400"><a href="{{ route('login') }}" class="transition hover:text-white">Log in</a><a href="{{ route('register') }}" class="transition hover:text-white">Get started</a><span class="h-4 w-px bg-white/15"></span><span>Powered by Vercel</span></div>
+            </div>
+        </footer>
     </div>
 </body>
 </html>
