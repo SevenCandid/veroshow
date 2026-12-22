@@ -20,7 +20,7 @@
         <div class="absolute -left-32 -top-32 -z-10 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl"></div>
         <div class="absolute right-0 top-24 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
 
-        <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+        <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/85 shadow-lg shadow-slate-950/20 backdrop-blur-xl">
             <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
             <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="VeroShow home">
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-950 shadow-lg shadow-indigo-500/20">
@@ -35,7 +35,7 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-20 lg:pb-28">
+        <main class="mx-auto max-w-7xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:pb-28">
             <section class="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
                 <div class="landing-rise max-w-2xl">
                     <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-indigo-200">
