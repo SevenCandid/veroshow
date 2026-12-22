@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VeroShow helps businesses create beautiful, shareable digital menus and catalogues.">
+    <title>VeroShow · Show what you sell</title>
+    @vite(['resources/css/app.css','resources/js/app.js'])
+</head>
+<body class="min-h-screen overflow-x-hidden bg-slate-950 text-white antialiased">
+    <div class="relative isolate overflow-hidden">
+        <div class="absolute -left-32 -top-32 -z-10 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl"></div>
+        <div class="absolute right-0 top-24 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+
+        <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+            <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="VeroShow home">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-950 shadow-lg shadow-indigo-500/20">
+                    <x-application-logo class="h-7 w-7 fill-current" />
+                </span>
+                <span class="text-lg font-bold tracking-tight">VeroShow</span>
+            </a>
+            <nav class="flex items-center gap-3 text-sm font-semibold">
+                <a href="{{ route('login') }}" class="rounded-full px-4 py-2 text-slate-300 transition hover:bg-white/10 hover:text-white">Log in</a>
+                <a href="{{ route('register') }}" class="rounded-full bg-white px-4 py-2 text-slate-950 transition hover:bg-indigo-100">Get started</a>
+            </nav>
+        </header>
+
+        <main class="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-20 lg:pb-28">
+            <section class="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
+                <div class="max-w-2xl">
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-indigo-200">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Your digital showcase
+                    </p>
+                    <h1 class="text-5xl font-black leading-[.98] tracking-tight sm:text-7xl">Show your best.<br><span class="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">Share it everywhere.</span></h1>
+                    <p class="mt-7 max-w-xl text-lg leading-8 text-slate-300">Create a polished digital menu or catalogue for your business and share it with one simple link.</p>
+                    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                        <a href="{{ route('register') }}" class="rounded-xl bg-indigo-500 px-6 py-3.5 text-center font-bold shadow-xl shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-400">Create your showcase</a>
+                        <a href="{{ route('login') }}" class="rounded-xl border border-white/20 px-6 py-3.5 text-center font-bold text-white transition hover:bg-white/10">I already have an account</a>
+                    </div>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-lg">
+                    <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-500/30 via-fuchsia-500/20 to-amber-300/20 blur-2xl"></div>
+                    <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[.08] p-4 shadow-2xl backdrop-blur-xl sm:p-6">
+                        <div class="mb-4 flex items-center justify-between text-xs text-slate-300"><span>vero.show / your-brand</span><span class="rounded-full bg-emerald-400/15 px-3 py-1 text-emerald-300">Live</span></div>
+                        <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-900 p-6 sm:p-8">
+                            <p class="text-sm font-medium text-indigo-100">A beautiful way to be found</p>
+                            <h2 class="mt-2 text-3xl font-bold">Your menu,<br>made memorable.</h2>
+                            <div class="mt-8 grid grid-cols-2 gap-3">
+                                <div class="rounded-xl bg-white/15 p-4"><div class="mb-8 h-2 w-16 rounded-full bg-white/40"></div><p class="text-sm font-semibold">Featured items</p><p class="mt-1 text-xs text-indigo-100">Easy to browse</p></div>
+                                <div class="rounded-xl bg-amber-200 p-4 text-slate-900"><div class="mb-8 h-2 w-16 rounded-full bg-slate-900/20"></div><p class="text-sm font-semibold">Share instantly</p><p class="mt-1 text-xs text-slate-700">Link, QR or WhatsApp</p></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 p-2 pt-5 text-center text-xs text-slate-300"><div><p class="text-lg font-bold text-white">1 link</p><p>to your showcase</p></div><div><p class="text-lg font-bold text-white">Any device</p><p>mobile-first</p></div><div><p class="text-lg font-bold text-white">GHS</p><p>local pricing</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-24 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">✦</p><h3 class="mt-5 font-bold">Look professional</h3><p class="mt-2 text-sm leading-6 text-slate-400">Give customers a clean, premium place to discover what you offer.</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">↗</p><h3 class="mt-5 font-bold">Share with ease</h3><p class="mt-2 text-sm leading-6 text-slate-400">Send one link, a QR code, or guide customers straight to WhatsApp.</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/[.05] p-6"><p class="text-2xl">◌</p><h3 class="mt-5 font-bold">Built for Ghana</h3><p class="mt-2 text-sm leading-6 text-slate-400">Present your products clearly with Ghana cedi pricing and local contact options.</p></div>
+            </section>
+        </main>
+        <footer class="border-t border-white/10 px-5 py-7 text-center text-sm text-slate-400"><x-powered-by /></footer>
+    </div>
+</body>
+</html>

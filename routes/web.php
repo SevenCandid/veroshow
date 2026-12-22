@@ -8,7 +8,7 @@ use App\Http\Controllers\PublicCatalogueController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+    return auth()->check() ? redirect()->route('dashboard') : view('landing');
 });
 
 Route::get('/c/{catalogue:slug}', [PublicCatalogueController::class, 'show'])->name('public.catalogues.show');
