@@ -21,16 +21,16 @@
         <div class="absolute right-0 top-24 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
 
         <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/85 shadow-lg shadow-slate-950/20 backdrop-blur-xl">
-            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+            <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
             <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="VeroShow home">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-950 shadow-lg shadow-indigo-500/20">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-slate-950 shadow-lg shadow-indigo-500/20 sm:h-9 sm:w-9">
                     <x-application-logo class="h-7 w-7 fill-current" />
                 </span>
-                <span class="text-lg font-bold tracking-tight">VeroShow</span>
+                <span class="text-base font-bold tracking-tight sm:text-lg">VeroShow</span>
             </a>
-            <nav class="flex items-center gap-3 text-sm font-semibold">
-                <a href="{{ route('login') }}" class="rounded-full px-4 py-2 text-slate-300 transition hover:bg-white/10 hover:text-white">Log in</a>
-                <a href="{{ route('register') }}" class="rounded-full bg-white px-4 py-2 text-slate-950 transition hover:bg-indigo-100">Get started</a>
+            <nav class="flex shrink-0 items-center gap-1.5 text-xs font-semibold sm:gap-3 sm:text-sm">
+                <a href="{{ route('login') }}" class="rounded-full px-2.5 py-2 text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4">Log in</a>
+                <a href="{{ route('register') }}" class="rounded-full bg-white px-3 py-2 text-slate-950 transition hover:bg-indigo-100 sm:px-4">Get started</a>
             </nav>
             </div>
         </header>
@@ -41,8 +41,8 @@
                     <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-indigo-200">
                         <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Your digital showcase
                     </p>
-                    <h1 class="text-5xl font-black leading-[.98] tracking-tight sm:text-7xl">Show your best.<br><span class="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">Share it everywhere.</span></h1>
-                    <p class="mt-7 max-w-xl text-lg leading-8 text-slate-300">Create a polished digital menu or catalogue for your business and share it with one simple link.</p>
+                    <h1 class="text-4xl font-black leading-[.98] tracking-tight sm:text-7xl">Show your best.<br><span class="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">Share it everywhere.</span></h1>
+                    <p class="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:mt-7 sm:text-lg sm:leading-8">Create a polished digital menu or catalogue for your business and share it with one simple link.</p>
                     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
                         <a href="{{ route('register') }}" class="rounded-xl bg-indigo-500 px-6 py-3.5 text-center font-bold shadow-xl shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-400">Create your showcase</a>
                         <a href="{{ route('login') }}" class="rounded-xl border border-white/20 px-6 py-3.5 text-center font-bold text-white transition hover:bg-white/10">I already have an account</a>
@@ -75,7 +75,7 @@
         <footer class="border-t border-white/10 bg-white/[.03] px-5 py-10 sm:px-8">
             <div class="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div><p class="font-semibold text-white">VeroShow</p><p class="mt-1 text-sm text-slate-400">A simpler way to showcase what you sell.</p></div>
-                <div class="flex items-center gap-5 text-sm text-slate-400"><a href="{{ route('login') }}" class="transition hover:text-white">Log in</a><a href="{{ route('register') }}" class="transition hover:text-white">Get started</a><span class="h-4 w-px bg-white/15"></span><span>Powered by Vercel</span></div>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-400"><span class="flex gap-5"><a href="{{ route('login') }}" class="transition hover:text-white">Log in</a><a href="{{ route('register') }}" class="transition hover:text-white">Get started</a></span><span class="hidden h-4 w-px bg-white/15 sm:block"></span><span>Powered by <a href="https://veroseven.netlify.app" target="_blank" rel="noreferrer" class="font-semibold text-white transition hover:text-indigo-300">VeroSeven</a></span></div>
             </div>
         </footer>
     </div>
