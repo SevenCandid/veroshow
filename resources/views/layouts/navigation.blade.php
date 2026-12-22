@@ -1,6 +1,6 @@
 <aside class="bg-white border-r border-gray-200 sm:min-h-screen sm:w-64" x-data="{ open: false }">
     <div class="flex items-center justify-between border-b border-gray-100 px-6 py-5">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-3"><x-application-logo class="h-10 w-auto fill-current text-gray-800"/><span class="text-lg font-semibold text-gray-900">VeroShow</span></a>
+        <a href="{{ route('dashboard') }}" class="flex items-center"><span class="text-2xl font-black tracking-[-.05em] text-gray-900">VeroShow</span></a>
         <button class="sm:hidden" @click="open = !open" aria-label="Toggle navigation">☰</button>
     </div>
     <div class="px-4 py-5">

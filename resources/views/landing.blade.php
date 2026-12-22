@@ -23,10 +23,7 @@
         <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/85 shadow-lg shadow-slate-950/20 backdrop-blur-xl">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
             <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="VeroShow home">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-slate-950 shadow-lg shadow-indigo-500/20 sm:h-9 sm:w-9">
-                    <x-application-logo class="h-7 w-7 fill-current" />
-                </span>
-                <span class="text-base font-bold tracking-tight sm:text-lg">VeroShow</span>
+                <span class="text-xl font-black tracking-[-.04em] text-white sm:text-2xl">VeroShow</span>
             </a>
             <nav class="flex shrink-0 items-center gap-1.5 text-xs font-semibold sm:gap-3 sm:text-sm">
                 <a href="{{ route('login') }}" class="rounded-full px-2.5 py-2 text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4">Log in</a>
